@@ -1,0 +1,55 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-17T00:00:00Z" },
+  "title": "Biscuit Tin — Screen Designs",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Empty.dc.html": { "x": 0, "y": 0, "w": 390, "h": 844, "title": "First run", "radius": 44 },
+    "Main.dc.html": { "x": 470, "y": 0, "w": 390, "h": 844, "title": "Library", "radius": 44 },
+    "Search.dc.html": { "x": 940, "y": 0, "w": 390, "h": 844, "title": "Search", "radius": 44 },
+    "Detail.dc.html": { "x": 1410, "y": 0, "w": 390, "h": 844, "title": "Card detail", "radius": 44 },
+    "Edit.dc.html": { "x": 1880, "y": 0, "w": 390, "h": 844, "title": "Edit details", "radius": 44 },
+    "Scan.dc.html": { "x": 0, "y": 1200, "w": 390, "h": 844, "title": "Scan", "radius": 44 },
+    "Review.dc.html": { "x": 470, "y": 1200, "w": 390, "h": 844, "title": "Review pages", "radius": 44 },
+    "Export.dc.html": { "x": 940, "y": 1200, "w": 390, "h": 844, "title": "Export", "radius": 44 },
+    "Settings.dc.html": { "x": 1410, "y": 1200, "w": 390, "h": 844, "title": "Settings", "radius": 44 }
+  },
+  "order": [
+    "Main.dc.html",
+    "Empty.dc.html",
+    "Search.dc.html",
+    "Detail.dc.html",
+    "Edit.dc.html",
+    "Scan.dc.html",
+    "Review.dc.html",
+    "Export.dc.html",
+    "Settings.dc.html"
+  ],
+  "notes": {
+    "row1": {
+      "x": 0,
+      "y": -300,
+      "text": "Finding and reading your cards",
+      "kind": "title1",
+      "maxW": 2270,
+      "color": "pink"
+    },
+    "row2": {
+      "x": 0,
+      "y": 900,
+      "text": "Getting cards in, and back out",
+      "kind": "title1",
+      "maxW": 1800,
+      "color": "teal"
+    },
+    "palette": {
+      "x": 2350,
+      "y": 0,
+      "w": 360,
+      "text": "Palette is the tin itself — shortbread cream, jam pink, pistachio, custard, blueberry, cocoa for text.\n\nEverything is round: 28–40px radii, squircle thumbnails, organic blobs behind the content. Fredoka for UI, Nunito for body.\n\nNo ads anywhere, ever — the free tier costs us nothing to run.",
+      "fill": "orange"
+    }
+  },
+  "designSystems": []
+}
