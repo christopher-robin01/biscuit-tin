@@ -22,8 +22,12 @@ No ads — a card app opens maybe fifteen times a year, which is roughly
 $0.10/user/year at realistic rates, and an advert for a mobile game under a
 card from someone's late grandmother is the review that kills the app.
 
-Paid features come later, and only for things that cost us something: hosted
-share links, video montages, print affiliates.
+There is a tip jar — three consumable IAPs, after a few cards, unlocking
+nothing. It's a **tip**, never a "donation": Apple permits the first and
+bars the second outside registered nonprofits.
+
+Other paid features come later, and only for things that cost us something:
+hosted share links, video montages, print affiliates.
 
 ---
 
@@ -33,12 +37,23 @@ share links, video montages, print affiliates.
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | How it's built and why. Stack, data model, scope, the no-backend decision |
 | [docs/user-manual.md](docs/user-manual.md) | Every feature, written as if the app already shipped |
-| [design/project/](design/project/) | Nine screen designs — source for the design canvas |
+| [design/project/](design/project/) | Ten screen designs — source for the design canvas |
 
 The designs are an Artifact canvas: <https://claude.ai/artifact/VUoZkArAVzUY67RdZXnXRt>
 
-Screens: first run, library, search, card detail, edit details, scan, review
-pages, export, settings.
+Screens: first run, library, search, card detail, edit details, scan session,
+review and fold-split, export, settings, tip jar.
+
+Three things the designs commit to that are worth arguing with before any
+code gets written:
+
+- **The library is groups, not cards.** Bordered tiles with the cards fanned
+  inside, grouped by person, occasion or year. Groups are a query, not a
+  schema — typing a new sender name creates one, with no code behind it.
+- **Open cards get split at the fold** so you can flip through them. This is
+  the one piece VisionKit won't do for us.
+- **Search highlights words on the photograph** rather than showing a
+  transcript. You read the handwriting in the hand that wrote it.
 
 ---
 

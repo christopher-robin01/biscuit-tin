@@ -13,7 +13,8 @@
     "Scan.dc.html": { "x": 0, "y": 1200, "w": 390, "h": 844, "title": "Scan", "radius": 44 },
     "Review.dc.html": { "x": 470, "y": 1200, "w": 390, "h": 844, "title": "Review pages", "radius": 44 },
     "Export.dc.html": { "x": 940, "y": 1200, "w": 390, "h": 844, "title": "Export", "radius": 44 },
-    "Settings.dc.html": { "x": 1410, "y": 1200, "w": 390, "h": 844, "title": "Settings", "radius": 44 }
+    "Settings.dc.html": { "x": 1410, "y": 1200, "w": 390, "h": 844, "title": "Settings", "radius": 44 },
+    "Tip.dc.html": { "x": 1880, "y": 1200, "w": 390, "h": 844, "title": "Tip jar", "radius": 44 }
   },
   "order": [
     "Main.dc.html",
@@ -24,7 +25,8 @@
     "Scan.dc.html",
     "Review.dc.html",
     "Export.dc.html",
-    "Settings.dc.html"
+    "Settings.dc.html",
+    "Tip.dc.html"
   ],
   "notes": {
     "row1": {
@@ -40,7 +42,7 @@
       "y": 900,
       "text": "Getting cards in, and back out",
       "kind": "title1",
-      "maxW": 1800,
+      "maxW": 2270,
       "color": "teal"
     },
     "palette": {
