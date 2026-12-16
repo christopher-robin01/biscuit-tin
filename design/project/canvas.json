@@ -5,19 +5,25 @@
   "launch": { "view": "canvas" },
   "pages": [],
   "boards": {
-    "Empty.dc.html": { "x": 0, "y": 0, "w": 390, "h": 844, "title": "First run", "radius": 44 },
-    "Main.dc.html": { "x": 470, "y": 0, "w": 390, "h": 844, "title": "Library", "radius": 44 },
-    "Search.dc.html": { "x": 940, "y": 0, "w": 390, "h": 844, "title": "Search", "radius": 44 },
-    "Detail.dc.html": { "x": 1410, "y": 0, "w": 390, "h": 844, "title": "Card detail", "radius": 44 },
-    "Edit.dc.html": { "x": 1880, "y": 0, "w": 390, "h": 844, "title": "Edit details", "radius": 44 },
-    "Scan.dc.html": { "x": 0, "y": 1200, "w": 390, "h": 844, "title": "Scan", "radius": 44 },
-    "Review.dc.html": { "x": 470, "y": 1200, "w": 390, "h": 844, "title": "Review pages", "radius": 44 },
-    "Export.dc.html": { "x": 940, "y": 1200, "w": 390, "h": 844, "title": "Export", "radius": 44 },
-    "Settings.dc.html": { "x": 1410, "y": 1200, "w": 390, "h": 844, "title": "Settings", "radius": 44 },
-    "Tip.dc.html": { "x": 1880, "y": 1200, "w": 390, "h": 844, "title": "Tip jar", "radius": 44 }
+    "Onboard1.dc.html": { "x": 0, "y": 0, "w": 390, "h": 844, "title": "Welcome · groups", "radius": 44 },
+    "Onboard2.dc.html": { "x": 470, "y": 0, "w": 390, "h": 844, "title": "Welcome · scanning", "radius": 44 },
+    "Empty.dc.html": { "x": 940, "y": 0, "w": 390, "h": 844, "title": "Empty tin", "radius": 44 },
+
+    "Main.dc.html": { "x": 0, "y": 1200, "w": 390, "h": 844, "title": "Library", "radius": 44 },
+    "Search.dc.html": { "x": 470, "y": 1200, "w": 390, "h": 844, "title": "Search", "radius": 44 },
+    "Detail.dc.html": { "x": 940, "y": 1200, "w": 390, "h": 844, "title": "Card detail", "radius": 44 },
+    "Edit.dc.html": { "x": 1410, "y": 1200, "w": 390, "h": 844, "title": "Edit details", "radius": 44 },
+
+    "Scan.dc.html": { "x": 0, "y": 2400, "w": 390, "h": 844, "title": "Scan session", "radius": 44 },
+    "Review.dc.html": { "x": 470, "y": 2400, "w": 390, "h": 844, "title": "Review · fold split", "radius": 44 },
+    "Export.dc.html": { "x": 940, "y": 2400, "w": 390, "h": 844, "title": "Export", "radius": 44 },
+    "Settings.dc.html": { "x": 1410, "y": 2400, "w": 390, "h": 844, "title": "Settings", "radius": 44 },
+    "Tip.dc.html": { "x": 1880, "y": 2400, "w": 390, "h": 844, "title": "Tip jar", "radius": 44 }
   },
   "order": [
     "Main.dc.html",
+    "Onboard1.dc.html",
+    "Onboard2.dc.html",
     "Empty.dc.html",
     "Search.dc.html",
     "Detail.dc.html",
@@ -32,25 +38,40 @@
     "row1": {
       "x": 0,
       "y": -300,
-      "text": "Finding and reading your cards",
+      "text": "First time you open it",
       "kind": "title1",
-      "maxW": 2270,
-      "color": "pink"
+      "maxW": 1330,
+      "color": "purple"
     },
     "row2": {
       "x": 0,
       "y": 900,
+      "text": "Finding and reading your cards",
+      "kind": "title1",
+      "maxW": 1800,
+      "color": "pink"
+    },
+    "row3": {
+      "x": 0,
+      "y": 2100,
       "text": "Getting cards in, and back out",
       "kind": "title1",
       "maxW": 2270,
       "color": "teal"
     },
     "palette": {
-      "x": 2350,
+      "x": 1460,
       "y": 0,
       "w": 360,
-      "text": "Palette is the tin itself — shortbread cream, jam pink, pistachio, custard, blueberry, cocoa for text.\n\nEverything is round: 28–40px radii, squircle thumbnails, organic blobs behind the content. Fredoka for UI, Nunito for body.\n\nNo ads anywhere, ever — the free tier costs us nothing to run.",
+      "text": "Palette is the tin itself — shortbread cream, jam pink, pistachio, custard, blueberry, cocoa for text.\n\nEverything is round: 26–44px radii, squircle thumbnails, organic blobs behind the content. Fredoka for UI, Nunito for body.\n\nNo ads, ever. The tip jar is a tip, never a \"donation\" — Apple bars in-app fundraising outside registered nonprofits.",
       "fill": "orange"
+    },
+    "foldnote": {
+      "x": 1880,
+      "y": 0,
+      "w": 340,
+      "text": "The fold split is the only piece VisionKit won't do for us, and the only one that can be wrong.\n\nSo Review always shows the proposed line, lets you drag it, and lets you turn it off. A heuristic that transforms someone's card silently is worse than no heuristic.",
+      "fill": "green"
     }
   },
   "designSystems": []

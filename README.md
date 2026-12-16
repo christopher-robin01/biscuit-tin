@@ -37,12 +37,15 @@ hosted share links, video montages, print affiliates.
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | How it's built and why. Stack, data model, scope, the no-backend decision |
 | [docs/user-manual.md](docs/user-manual.md) | Every feature, written as if the app already shipped |
-| [design/project/](design/project/) | Ten screen designs — source for the design canvas |
+| [design/project/](design/project/) | Twelve screen designs — source for the design canvas |
 
 The designs are an Artifact canvas: <https://claude.ai/artifact/VUoZkArAVzUY67RdZXnXRt>
 
-Screens: first run, library, search, card detail, edit details, scan session,
-review and fold-split, export, settings, tip jar.
+Laid out in three rows, in the order you meet them:
+
+- **First time you open it** — two welcome screens, empty tin
+- **Finding and reading your cards** — library, search, card detail, edit details
+- **Getting cards in, and back out** — scan session, review and fold-split, export, settings, tip jar
 
 Three things the designs commit to that are worth arguing with before any
 code gets written:

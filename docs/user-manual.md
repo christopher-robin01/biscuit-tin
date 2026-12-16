@@ -9,7 +9,24 @@ There is no trial, no card count limit, and nothing greyed out.
 
 ## 1. First run
 
-You open the app to an empty tin and one large friendly button: **Add your
+Two screens before anything else, skippable at any point.
+
+**Your tin sorts itself.** Say who a card is from and that person gets a
+shelf of their own — no folders to make, nothing to file. The whole tin
+flips between people, occasions and years.
+
+**Lay it flat, open it out.** Four things that make scans come out well:
+
+- Open the card right out, so the fold can be found and split
+- Any background except one the same colour as the card
+- Crooked is fine — it gets straightened for you
+- Hold still and it takes the shot itself
+
+That second screen earns its place. Splitting the fold is the one thing
+nobody discovers on their own, and someone who photographs their cards shut
+never finds out the app could have done it.
+
+Then you land on an empty tin and one large friendly button: **Add your
 first card**.
 
 No sign-up. No email. No "create an account to continue". Biscuit Tin never
