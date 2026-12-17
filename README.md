@@ -198,3 +198,18 @@ Sources/
   TipJar.swift           Three consumables, StoreKit 2
   WelcomeView.swift      Onboarding, and the lock screen
 ```
+
+## License
+
+[MIT](LICENSE) — the code, the docs, and the artboards in `design/`.
+
+MIT grants copyright permissions, not trademark rights, so **"Biscuit Tin"
+itself isn't licensed**. Fork the code, ship your own thing, give it your own
+name.
+
+Not GPL, deliberately. GPL's prohibition on "further restrictions" sits badly
+with Apple's distribution terms — VLC was pulled from the App Store in 2011
+over exactly that, and only returned once relicensed under LGPL. The argument
+was never fully settled in law, which is itself the reason to avoid it: a
+copyleft licence makes shipping this app an open legal question, and a
+permissive one doesn't.
