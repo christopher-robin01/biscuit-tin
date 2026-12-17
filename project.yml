@@ -22,7 +22,9 @@ settings:
     # and fighting that on day one is work nobody asked for. Turn it up once
     # the app does something.
     SWIFT_STRICT_CONCURRENCY: minimal
-    # Set this to your team ID once you have one, or sign in Xcode's UI.
+    # Your Apple Developer Team ID. Not a secret — it ships inside every
+    # signed app — so it lives here rather than in a gitignored xcconfig,
+    # and survives `xcodegen generate`, which rewrites the project.
     DEVELOPMENT_TEAM: ""
 
 targets:
@@ -36,6 +38,10 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.christopherrobin.biscuittin
         PRODUCT_NAME: Biscuit Tin
         INFOPLIST_FILE: Resources/Info.plist
+        # Signing in with a free Apple ID? Comment this line out. Personal
+        # teams cannot sign iCloud or push entitlements, and the build fails
+        # outright rather than degrading — you get a device build with no
+        # sync, which is enough to test the camera and the fold split.
         CODE_SIGN_ENTITLEMENTS: Resources/BiscuitTin.entitlements
         GENERATE_INFOPLIST_FILE: NO
         # iPhone and iPad — same tin, both devices.

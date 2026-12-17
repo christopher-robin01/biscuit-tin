@@ -136,16 +136,32 @@ xcrun swiftc -typecheck -swift-version 5 \
   -target arm64-apple-ios17.0-simulator Sources/*.swift
 ```
 
-Then, once in Xcode:
+### Signing, and which Apple account you need
 
-- Set your team under **Signing & Capabilities** (`DEVELOPMENT_TEAM` in
-  `project.yml` if you'd rather keep it out of the UI)
-- Create the CloudKit container `iCloud.com.christopherrobin.biscuittin`
-- The scanner needs a **real device** — `VNDocumentCameraViewController`
-  doesn't run in the simulator. The rest of the app does
-- For the tip jar, add a local `.storekit` configuration file with the three
-  product IDs in `Sources/TipJar.swift`, or the sheet will correctly report
-  that the tip jar isn't reachable
+The simulator needs no account at all — everything above runs unsigned. A
+**real device** needs one, and which one you have decides what works:
+
+| | Free Apple ID | Paid Developer Program |
+|---|---|---|
+| Install on your own device | yes, 7-day builds | yes |
+| Camera, scanning, fold split | yes | yes |
+| iCloud sync | **no** | yes |
+| TestFlight, App Store | no | yes |
+
+A free Apple ID gives you a *Personal Team*, which cannot sign the iCloud or
+push entitlements this app declares — so the build **fails outright** rather
+than quietly shipping without sync. `project.yml` says where to comment the
+entitlements out if that's the trade you want.
+
+With a paid team, in Xcode:
+
+- **Signing & Capabilities** → pick your team. Xcode offers to register the
+  CloudKit container `iCloud.com.christopherrobin.biscuittin` for you
+- Put the Team ID in `project.yml` too, or `xcodegen generate` will lose it.
+  It isn't a secret — it ships inside every signed app
+
+Either way the scanner needs real hardware: `VNDocumentCameraViewController`
+does not run in any simulator. The rest of the app does.
 
 ### The one test
 
