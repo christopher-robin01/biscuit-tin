@@ -3,8 +3,8 @@
 An iOS app for keeping physical greeting cards. Scan a card, keep it forever,
 throw the paper away without feeling like a monster.
 
-**Status: planning.** No app code yet — this repo currently holds the design
-and the plan.
+**Status: written, not yet built.** The app source is here and complete for
+the free tier. It has never been compiled — see [Building](#building).
 
 ---
 
@@ -83,8 +83,73 @@ Full clearance before shipping needs an attorney.
 
 ---
 
-## Next
+## Building
 
-Build phase: SwiftData + CloudKit model, VisionKit scanner, SwiftUI screens,
-PDFKit export. Most of the app is platform frameworks — the scanner everyone
-assumes is hard is one system view controller.
+**Xcode is not installed on the machine this was written on**, so none of the
+app code has been compiled, type-checked or run. What *has* been verified:
+
+- Every source file parses as valid Swift (`swiftc -parse`, 17/17 clean)
+- The fold detector passes 16 checks — see below
+
+Everything else is unverified. Expect the first build to turn up the usual
+crop of type errors.
+
+To get it running:
+
+```bash
+# 1. Install Xcode from the Mac App Store, then point the tools at it
+sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+
+# 2. Generate the project
+brew install xcodegen && xcodegen generate
+
+# 3. Open it
+open BiscuitTin.xcodeproj
+```
+
+Then, once in Xcode:
+
+- Set your team under **Signing & Capabilities** (`DEVELOPMENT_TEAM` in
+  `project.yml` if you'd rather keep it out of the UI)
+- Create the CloudKit container `iCloud.com.christopherrobin.biscuittin`
+- The scanner needs a **real device** — `VNDocumentCameraViewController`
+  doesn't run in the simulator. The rest of the app does
+- For the tip jar, add a local `.storekit` configuration file with the three
+  product IDs in `Sources/TipJar.swift`, or the sheet will correctly report
+  that the tip jar isn't reachable
+
+### The one test
+
+The fold detector is the only genuinely novel logic in the app, so it has a
+check — and because the maths lives in plain Foundation, it runs without
+Xcode at all:
+
+```bash
+swiftc -O Sources/FoldMath.swift Tests/FoldMathTests.swift -o /tmp/foldtest && /tmp/foldtest
+```
+
+It covers a centred fold, an off-centre one, a faint one, and the four ways
+to get a false positive: flat paper, sensor noise, uneven lighting, and a
+dark band outside the search area.
+
+## Layout
+
+```
+Sources/
+  BiscuitTinApp.swift    @main, the CloudKit container, root routing
+  Models.swift           Card, Page, TextBox, grouping
+  Theme.swift            Palette, radii, stable per-group colours
+  Images.swift           Thumbnails, encoding, page drawing
+  Scanner.swift          VisionKit document camera
+  FoldMath.swift         Fold detection, pure arithmetic — tested
+  FoldSplitter.swift     The imaging around it
+  TextRecognition.swift  Vision OCR, kept as positions not prose
+  LibraryView.swift      Groups, fans, empty state, scan flow
+  ReviewView.swift       Fold line, split toggle, page order
+  CardDetailView.swift   Reading a card, editing its details
+  SearchView.swift       Matching, and highlighting on the photo
+  Export.swift           PDF and images, out through the share sheet
+  SettingsView.swift     Sync status, lock, storage, where cards live
+  TipJar.swift           Three consumables, StoreKit 2
+  WelcomeView.swift      Onboarding, and the lock screen
+```

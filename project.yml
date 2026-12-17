@@ -1,0 +1,44 @@
+# XcodeGen spec. Generate the project with:
+#   brew install xcodegen && xcodegen generate
+#
+# Kept as a spec rather than a committed .xcodeproj: the pbxproj format is a
+# merge-conflict generator and nobody reads it. This file is the truth.
+
+name: BiscuitTin
+
+options:
+  bundleIdPrefix: com.christopherrobin
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # ponytail: minimal, not complete. SwiftData's ModelContext isn't Sendable
+    # and fighting that on day one is work nobody asked for. Turn it up once
+    # the app does something.
+    SWIFT_STRICT_CONCURRENCY: minimal
+    # Set this to your team ID once you have one, or sign in Xcode's UI.
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  BiscuitTin:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.christopherrobin.biscuittin
+        PRODUCT_NAME: Biscuit Tin
+        INFOPLIST_FILE: Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Resources/BiscuitTin.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        # iPhone and iPad — same tin, both devices.
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_PREVIEWS: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
