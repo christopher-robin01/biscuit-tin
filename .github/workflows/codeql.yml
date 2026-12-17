@@ -1,0 +1,60 @@
+# CodeQL, configured by hand rather than by GitHub's default setup.
+#
+# Default setup fails on this repo and always will: its autobuild step looks
+# for a .xcodeproj, and we don't commit one — the project is generated from
+# project.yml by XcodeGen. Swift has no "none" build mode either (GitHub
+# supports only autobuild or manual for Swift), so CodeQL genuinely has to
+# compile the app. Hence: generate the project first, then build it.
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Monday, so a quiet week still gets a run against new CodeQL queries.
+    - cron: "27 4 * * 1"
+
+# Don't queue a second macOS runner behind a push that's already stale.
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: Analyze Swift
+    # Swift analysis is macOS-only. macos-26 to match the Xcode we build
+    # with locally; it is also what GitHub's own default setup picked.
+    runs-on: macos-26
+    timeout-minutes: 30
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: swift
+          build-mode: manual
+
+      # One architecture only, on GitHub's own advice: macOS runners are the
+      # expensive kind, and CodeQL needs the compile, not a fat binary.
+      - name: Build
+        run: |
+          xcodebuild -project BiscuitTin.xcodeproj -scheme BiscuitTin \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO ARCH=arm64 ONLY_ACTIVE_ARCH=YES \
+            build
+
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:swift"
