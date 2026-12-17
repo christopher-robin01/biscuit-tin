@@ -206,31 +206,33 @@ struct SettingsView: View {
     /// `imageData.count`, which would pull every card's photographs off disk
     /// and into memory just to put a number on a settings row.
     private func measureStore() async {
-        let bytes = await Task.detached(priority: .utility) { () -> Int64 in
-            let fm = FileManager.default
-            guard let root = try? fm.url(
-                for: .applicationSupportDirectory,
-                in: .userDomainMask,
-                appropriateFor: nil,
-                create: false
-            ) else { return 0 }
-
-            guard let walker = fm.enumerator(
-                at: root,
-                includingPropertiesForKeys: [.totalFileAllocatedSizeKey, .isRegularFileKey]
-            ) else { return 0 }
-
-            var total: Int64 = 0
-            for case let url as URL in walker {
-                let values = try? url.resourceValues(forKeys: [.totalFileAllocatedSizeKey, .isRegularFileKey])
-                guard values?.isRegularFile == true else { continue }
-                total += Int64(values?.totalFileAllocatedSize ?? 0)
-            }
-            return total
-        }.value
-
-        storeBytes = bytes
+        storeBytes = await Task.detached(priority: .utility) { measureApplicationSupport() }.value
     }
+}
+
+/// Synchronous on purpose. `FileManager.enumerator` hands back an `NSEnumerator`,
+/// and iterating one directly inside an async closure is an error under Swift 6.
+private func measureApplicationSupport() -> Int64 {
+    let fm = FileManager.default
+    guard let root = try? fm.url(
+        for: .applicationSupportDirectory,
+        in: .userDomainMask,
+        appropriateFor: nil,
+        create: false
+    ) else { return 0 }
+
+    guard let walker = fm.enumerator(
+        at: root,
+        includingPropertiesForKeys: [.totalFileAllocatedSizeKey, .isRegularFileKey]
+    ) else { return 0 }
+
+    var total: Int64 = 0
+    for case let url as URL in walker {
+        let values = try? url.resourceValues(forKeys: [.totalFileAllocatedSizeKey, .isRegularFileKey])
+        guard values?.isRegularFile == true else { continue }
+        total += Int64(values?.totalFileAllocatedSize ?? 0)
+    }
+    return total
 }
 
 // MARK: - Row

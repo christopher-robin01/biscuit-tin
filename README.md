@@ -85,26 +85,39 @@ Full clearance before shipping needs an attorney.
 
 ## Building
 
-**Xcode is not installed on the machine this was written on**, so none of the
-app code has been compiled, type-checked or run. What *has* been verified:
+Built against Xcode 26.6 / iOS 26.5 SDK. Verified on this machine:
 
-- Every source file parses as valid Swift (`swiftc -parse`, 17/17 clean)
+- **Compiles and links clean** for `arm64-apple-ios17.0-simulator` — whole
+  module, optimised, zero errors and zero warnings
+- The linked binary resolves against CloudKit, SwiftData, SwiftUI, VisionKit,
+  Vision, StoreKit and LocalAuthentication, as the architecture intends
 - The fold detector passes 16 checks — see below
 
-Everything else is unverified. Expect the first build to turn up the usual
-crop of type errors.
-
-To get it running:
+**Not verified: anything that needs the app running.** No iOS simulator
+*runtime* is installed — the SDK compiles, but it can't launch anything — so
+no screen in this app has ever been looked at.
 
 ```bash
-# 1. Install Xcode from the Mac App Store, then point the tools at it
+# 1. Point the tools at Xcode
+#    (or prefix commands with DEVELOPER_DIR=... to skip the sudo)
 sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 
-# 2. Generate the project
+# 2. Download the iOS platform. The SDK alone cannot run a simulator (~10 GB)
+xcodebuild -downloadPlatform iOS
+
+# 3. Generate the project
 brew install xcodegen && xcodegen generate
 
-# 3. Open it
+# 4. Open it
 open BiscuitTin.xcodeproj
+```
+
+To type-check without opening Xcode, which is much faster while iterating:
+
+```bash
+xcrun swiftc -typecheck -swift-version 5 \
+  -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
+  -target arm64-apple-ios17.0-simulator Sources/*.swift
 ```
 
 Then, once in Xcode:
