@@ -27,6 +27,13 @@ struct BiscuitTinApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .task {
+                    #if DEBUG
+                    if DebugSeed.isRequested {
+                        DebugSeed.populate(container.mainContext)
+                    }
+                    #endif
+                }
         }
         .modelContainer(container)
     }

@@ -1,4 +1,3 @@
-import CloudKit
 import SwiftData
 import SwiftUI
 
@@ -189,17 +188,17 @@ struct SettingsView: View {
         return "\(cards.count) \(cardWord) · \(size) of your iCloud"
     }
 
+    /// Deliberately not CloudKit. `CKContainer` raises an Objective-C exception
+    /// — uncatchable from Swift, so it takes the whole app down — when the build
+    /// carries no iCloud entitlement, which is every unsigned developer build.
+    /// `ubiquityIdentityToken` answers the question this row actually asks
+    /// ("is this device signed in to iCloud?") and cannot throw.
+    ///
+    /// ponytail: loses CloudKit's finer states (restricted, temporarily
+    /// unavailable). Reinstate `CKContainer.accountStatus()` here if the row
+    /// ever needs to tell those apart — by then the app will be signed.
     private func checkICloud() async {
-        do {
-            switch try await CKContainer.default().accountStatus() {
-            case .available: iCloud = .on
-            case .noAccount: iCloud = .signedOut
-            case .restricted: iCloud = .restricted
-            default: iCloud = .unavailable
-            }
-        } catch {
-            iCloud = .unavailable
-        }
+        iCloud = FileManager.default.ubiquityIdentityToken == nil ? .signedOut : .on
     }
 
     /// Measured by walking the store directory rather than summing

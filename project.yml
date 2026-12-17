@@ -42,3 +42,23 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         ENABLE_PREVIEWS: YES
         SWIFT_EMIT_LOC_STRINGS: YES
+
+schemes:
+  BiscuitTin:
+    build:
+      targets:
+        BiscuitTin: all
+    run:
+      config: Debug
+      # Local products so the tip jar is testable without App Store Connect.
+      # Xcode applies this when you Run; `simctl launch` does not, so the jar
+      # correctly reports itself unreachable there.
+      storeKitConfiguration: Resources/BiscuitTin.storekit
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

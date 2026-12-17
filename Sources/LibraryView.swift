@@ -13,6 +13,7 @@ struct LibraryView: View {
     @State private var isShowingSettings = false
     @State private var scanned: ScannedPages?
     @State private var isShowingTipJar = false
+    @State private var noScannerHere = false
 
     private var axis: GroupAxis {
         get { GroupAxis(rawValue: axisRaw) ?? .person }
@@ -23,21 +24,41 @@ struct LibraryView: View {
 
     var body: some View {
         NavigationStack {
-            ZStack(alignment: .bottomTrailing) {
+            ZStack {
                 Tin.cream.ignoresSafeArea()
                 Blobs.library
 
                 if cards.isEmpty {
-                    EmptyTinView { isScanning = true }
+                    EmptyTinView(onScan: startScan)
+                    settingsButton
+                        .padding(.trailing, 20)
+                        .padding(.top, 8)
+                        .frame(
+                            maxWidth: .infinity,
+                            maxHeight: .infinity,
+                            alignment: .topTrailing
+                        )
                 } else {
                     content
                 }
 
                 if !cards.isEmpty {
-                    scanButton.padding(.trailing, 22).padding(.bottom, 24)
+                    scanButton
+                        .padding(.trailing, 22)
+                        .padding(.bottom, 24)
+                        .frame(
+                            maxWidth: .infinity,
+                            maxHeight: .infinity,
+                            alignment: .bottomTrailing
+                        )
                 }
             }
             .navigationBarHidden(true)
+            .alert("No camera on this device", isPresented: $noScannerHere) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Scanning needs a camera. Cards you scan on your iPhone will still turn up here.")
+            }
         }
         .fullScreenCover(isPresented: $isScanning) {
             DocumentScanner(
@@ -99,15 +120,7 @@ struct LibraryView: View {
                     .foregroundStyle(Tin.cocoaSoft)
             }
             Spacer()
-            Button { isShowingSettings = true } label: {
-                Image(systemName: "gearshape")
-                    .font(.system(size: 18, weight: .medium))
-                    .foregroundStyle(Tin.cocoa)
-                    .frame(width: 42, height: 42)
-                    .background(Color.white, in: RoundedRectangle(cornerRadius: Tin.Radius.pill))
-                    .tinShadow(0.7)
-            }
-            .accessibilityLabel("Settings")
+            settingsButton
         }
         .padding(.horizontal, 20)
         .padding(.top, 8)
@@ -165,8 +178,20 @@ struct LibraryView: View {
         .padding(.bottom, 16)
     }
 
+    private var settingsButton: some View {
+        Button { isShowingSettings = true } label: {
+            Image(systemName: "gearshape")
+                .font(.system(size: 18, weight: .medium))
+                .foregroundStyle(Tin.cocoa)
+                .frame(width: 42, height: 42)
+                .background(Color.white, in: RoundedRectangle(cornerRadius: Tin.Radius.pill))
+                .tinShadow(0.7)
+        }
+        .accessibilityLabel("Settings")
+    }
+
     private var scanButton: some View {
-        Button { isScanning = true } label: {
+        Button(action: startScan) {
             Image(systemName: "plus")
                 .font(.system(size: 26, weight: .semibold))
                 .foregroundStyle(.white)
@@ -175,6 +200,17 @@ struct LibraryView: View {
                 .shadow(color: Tin.jam.opacity(0.46), radius: 12, y: 8)
         }
         .accessibilityLabel("Add a card")
+    }
+
+    /// `VNDocumentCameraViewController` throws from its initialiser when the
+    /// device has no document camera, so this has to be checked before the
+    /// scanner is ever constructed, not inside it.
+    private func startScan() {
+        if ScannerAvailability.isSupported {
+            isScanning = true
+        } else {
+            noScannerHere = true
+        }
     }
 
     // MARK: - Saving
@@ -434,13 +470,13 @@ enum Blobs {
     static var library: some View {
         ZStack {
             Ellipse()
-                .fill(Tin.custard.opacity(0.3))
+                .fill(Tin.custard.opacity(0.22))
                 .frame(width: 260, height: 240)
-                .offset(x: 130, y: -360)
+                .offset(x: 170, y: -400)
             Ellipse()
-                .fill(Tin.pistachio.opacity(0.22))
+                .fill(Tin.pistachio.opacity(0.16))
                 .frame(width: 200, height: 190)
-                .offset(x: -150, y: 250)
+                .offset(x: -165, y: 330)
         }
         .allowsHitTesting(false)
         .ignoresSafeArea()

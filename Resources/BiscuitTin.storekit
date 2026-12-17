@@ -1,0 +1,61 @@
+{
+  "identifier": "F8FF72CD-4D2B-4F97-B00B-CB673773A00F",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "A1000001",
+      "localizations": [
+        {
+          "description": "A small thank you.",
+          "displayName": "A biscuit",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.christopherrobin.biscuittin.tip.biscuit",
+      "referenceName": "A biscuit",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "A1000002",
+      "localizations": [
+        {
+          "description": "A generous thank you.",
+          "displayName": "A packet",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.christopherrobin.biscuittin.tip.packet",
+      "referenceName": "A packet",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "A1000003",
+      "localizations": [
+        {
+          "description": "A very generous thank you.",
+          "displayName": "The whole tin",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.christopherrobin.biscuittin.tip.tin",
+      "referenceName": "The whole tin",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_askToBuyEnabled": false,
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

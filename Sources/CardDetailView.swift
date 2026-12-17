@@ -292,6 +292,10 @@ struct CardEditView: View {
                         .lineLimit(3...8)
                 }
             }
+            // A Form brings the system grouped grey with it, which is the one
+            // surface in the app that isn't cream.
+            .scrollContentBackground(.hidden)
+            .background(Tin.cream)
             .navigationTitle("Details")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

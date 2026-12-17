@@ -32,13 +32,25 @@ enum Tin {
         groupPalette[Int(stableHash(name) % UInt64(groupPalette.count))]
     }
 
+    /// FNV-1a, then a splitmix64 finalizer.
+    ///
+    /// The finalizer is not optional. FNV-1a barely mixes its low bits, and
+    /// `% palette.count` reads nothing else: without it "Mum", "Dad",
+    /// "Uncle Ray", "Auntie Pat" and "Grandad" all come out the same colour,
+    /// which is most of a real family.
+    ///
+    /// ponytail: still a hash, so two groups on screen can collide. Fine —
+    /// the colour is decoration, and the alternative (colour by position)
+    /// repaints the library every time a group changes rank.
     private static func stableHash(_ string: String) -> UInt64 {
         var hash: UInt64 = 0xcbf2_9ce4_8422_2325
         for byte in string.utf8 {
             hash ^= UInt64(byte)
             hash = hash &* 0x0000_0100_0000_01b3
         }
-        return hash
+        hash = (hash ^ (hash >> 30)) &* 0xbf58_476d_1ce4_e5b9
+        hash = (hash ^ (hash >> 27)) &* 0x94d0_49bb_1331_11eb
+        return hash ^ (hash >> 31)
     }
 }
 

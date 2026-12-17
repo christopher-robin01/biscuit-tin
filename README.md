@@ -85,17 +85,33 @@ Full clearance before shipping needs an attorney.
 
 ## Building
 
-Built against Xcode 26.6 / iOS 26.5 SDK. Verified on this machine:
+Built against Xcode 26.6 / iOS 26.5 SDK. **Run on an iPhone 17 Pro simulator**
+and walked screen by screen. Verified working:
 
-- **Compiles and links clean** for `arm64-apple-ios17.0-simulator` — whole
-  module, optimised, zero errors and zero warnings
-- The linked binary resolves against CloudKit, SwiftData, SwiftUI, VisionKit,
-  Vision, StoreKit and LocalAuthentication, as the architecture intends
+- Onboarding, empty tin, library with groups, group view, card detail, edit
+  details, search, export, settings, tip jar
+- SwiftData opens and the model survives CloudKit's runtime validation
+- Cards persist across relaunches
+- Handwriting search: Vision reads the card, and the highlight lands on the
+  words — the bottom-left to top-left coordinate flip is right
+- PDF export produces a real document through the system share sheet
 - The fold detector passes 16 checks — see below
 
-**Not verified: anything that needs the app running.** No iOS simulator
-*runtime* is installed — the SDK compiles, but it can't launch anything — so
-no screen in this app has ever been looked at.
+**Not verified, and each needs something this machine hasn't got:**
+
+| What | Why not |
+|---|---|
+| Scanning, and the fold split | `VNDocumentCameraViewController` needs a real camera. The app now says so instead of crashing |
+| iCloud sync | Xcode strips the iCloud entitlement without a signing team, so CloudKit can't run here at all |
+| Buying a tip | Needs Run from Xcode, which applies `Resources/BiscuitTin.storekit` |
+
+To put sample cards in on a simulator, where there is no camera:
+
+```bash
+xcrun simctl launch <device> com.christopherrobin.biscuittin -seedSampleCards
+```
+
+That path is `#if DEBUG` only and never reaches a release build.
 
 ```bash
 # 1. Point the tools at Xcode
