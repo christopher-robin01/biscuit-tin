@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Nothing is tracked and nothing is collected, because there is no
+	     server to send it to. Both arrays are deliberately empty rather
+	     than absent: App Store Connect reads silence as "not answered". -->
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+
+	<!-- @AppStorage is UserDefaults underneath, and UserDefaults is a
+	     required-reason API. Since 1 May 2024 App Store Connect refuses
+	     uploads that use one without declaring it — the build is rejected
+	     by the service, before a human ever sees it.
+
+	     CA92.1 is Apple's code for "read and write information that is only
+	     accessible to the app itself", which is all four @AppStorage keys
+	     here: hasSeenWelcome, lockWithBiometrics, groupAxis, hasAskedForTip.
+	     No app group, so 1C8F.1 does not apply. -->
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

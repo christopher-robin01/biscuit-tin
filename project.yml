@@ -33,17 +33,27 @@ targets:
     platform: iOS
     sources:
       - path: Sources
+      # Must be a bundled resource, not a build setting: App Store Connect
+      # reads it out of the .app at upload time.
+      - path: Resources/PrivacyInfo.xcprivacy
+      - path: Resources/Assets.xcassets
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.christopherrobin.biscuittin
         PRODUCT_NAME: Biscuit Tin
         INFOPLIST_FILE: Resources/Info.plist
-        # Signing in with a free Apple ID? Comment this line out. Personal
-        # teams cannot sign iCloud or push entitlements, and the build fails
-        # outright rather than degrading — you get a device build with no
-        # sync, which is enough to test the camera and the fold split.
-        CODE_SIGN_ENTITLEMENTS: Resources/BiscuitTin.entitlements
+        # OFF for free-Apple-ID device testing. A Personal Team cannot sign
+        # the iCloud or push entitlements this app declares, and the build
+        # fails outright rather than degrading. Without them the app runs
+        # local-only, which is enough to test the camera and the fold split.
+        # UNCOMMENT once the paid team comes through — sync needs it.
+        # CODE_SIGN_ENTITLEMENTS: Resources/BiscuitTin.entitlements
         GENERATE_INFOPLIST_FILE: NO
+        # No app icon yet, and an asset catalog that exists but has no
+        # AppIcon set is a hard build error. The catalog is here for the
+        # launch-screen colour. Delete this line once AppIcon.appiconset
+        # has a 1024x1024 in it — the App Store requires one.
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
         # iPhone and iPad — same tin, both devices.
         TARGETED_DEVICE_FAMILY: "1,2"
         ENABLE_PREVIEWS: YES
